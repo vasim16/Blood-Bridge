@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blood Bridge</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body, html {
+      margin: 0;
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: url('background.jpg') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+      color: #333;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 0;
+    }
+    .login-container, main {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      padding: 30px 35px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      width: 100%;
+      max-width: 400px;
+      user-select: none;
+    }
+    h1 {
+      text-align: center;
+      font-weight: 900;
+      font-size: 2.8rem;
+      color: #d32f2f;
+      margin-bottom: 10px;
+    }
+    p.subtitle {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #555;
+      font-size: 1.05rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #444;
+    }
+    input[type="text"], input[type="password"], input[type="email"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 18px;
+      border-radius: 8px;
+      border: 1.8px solid #ccc;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+      font-family: inherit;
+    }
+    input[type="text"]:focus, input[type="password"]:focus, input[type="email"]:focus {
+      border-color: #d32f2f;
+      outline: none;
+      box-shadow: 0 0 6px rgba(211, 47, 47, 0.7);
+    }
+    button[type="submit"] {
+      width: 100%;
+      padding: 14px;
+      background: #d32f2f;
+      color: #fff;
+      border: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button[type="submit"]:hover {
+      background: #b71c1c;
+    }
+    .error-msg {
+      background-color: #f44336;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: none;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* Dashboard styles */
+    main {
+      max-width: 480px;
+      display: none;
+      color: #333;
+    }
+    .tab-buttons {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 25px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 0 8px rgba(211, 47, 47, 0.5);
+    }
+    .tab-buttons button {
+      flex: 1;
+      padding: 12px 0;
+      border: none;
+      background: #fff;
+      color: #d32f2f;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      user-select: none;
+    }
+    .tab-buttons button.active {
+      background: #d32f2f;
+      color: white;
+      box-shadow: inset 0 -4px 0 0 #b71c1c;
+    }
+    .form-container {
+      width: 100%;
+    }
+    h2 {
+      text-align: center;
+      color: #d32f2f;
+      margin-bottom: 20px;
+      font-weight: 700;
+      user-select: none;
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+      color: #444;
+      user-select: none;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 18px;
+      border-radius: 8px;
+      border: 1.8px solid #ccc;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+      font-family: inherit;
+    }
+    input:focus, select:focus {
+      border-color: #d32f2f;
+      outline: none;
+      box-shadow: 0 0 6px rgba(211, 47, 47, 0.7);
+    }
+    button[type="submit"] {
+      width: 100%;
+      padding: 14px;
+      background: #d32f2f;
+      color: #fff;
+      border: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      user-select: none;
+    }
+    button[type="submit"]:hover {
+      background: #b71c1c;
+    }
+    .success-box {
+      background-color: #e0f2f1;
+      color: #004d40;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      display: none;
+      margin-top: 20px;
+      font-weight: 600;
+      user-select: none;
+    }
+    @media (max-width: 500px) {
+      main {
+        padding: 20px 25px;
+      }
+      h1 {
+        font-size: 2rem;
+      }
+      .tab-buttons button {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+  <div class="login-container" id="loginContainer" role="main" aria-label="Login form">
+    <h1>Blood Bridge Login</h1>
+    <p class="subtitle">Enter your credentials to continue</p>
+    <form id="loginForm" novalidate>
+      <div class="error-msg" id="errorMsg" role="alert" aria-live="assertive"></div>
+      <label for="username">Email</label>
+      <input type="email" id="username" name="username" placeholder="please enter mail" required autocomplete="email" />
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="please enter password" required autocomplete="current-password" />
+      <button type="submit">Login</button>
+    </form>
+  </div>
+
+  
+  <main id="dashboard" role="main" aria-label="Blood donation platform dashboard" tabindex="-1">
+    <header>
+      <h1>Blood Bridge</h1>
+      <p>Connect donors with those in urgent need of blood. Help save lives today!</p>
+    </header>
+
+    <div class="tab-buttons" role="tablist">
+      <button id="donateTab" class="active" role="tab" aria-selected="true" aria-controls="donateFormContainer" tabindex="0">Donate Blood</button>
+      <button id="requestTab" role="tab" aria-selected="false" aria-controls="requestFormContainer" tabindex="-1">Request Blood</button>
+    </div>
+
+    <div class="form-container" id="donateFormContainer" role="tabpanel" aria-labelledby="donateTab">
+      <h2>Blood Donor Form</h2>
+      <form id="donateForm">
+        <label for="donorName">Full Name</label>
+        <input type="text" id="donorName" required autocomplete="name" />
+
+        <label for="donorBloodGroup">Blood Group</label>
+        <select id="donorBloodGroup" required>
+          <option value="">Select</option>
+          <option value="A+">A+</option>
+          <option value="A-">A-</option>
+          <option value="B+">B+</option>
+          <option value="B-">B-</option>
+          <option value="O+">O+</option>
+          <option value="O-">O-</option>
+          <option value="AB+">AB+</option>
+          <option value="AB-">AB-</option>
+        </select>
+
+        <label for="donorCity">City</label>
+        <input type="text" id="donorCity" required autocomplete="address-level2" />
+
+        <label for="donorPhone">Phone Number</label>
+        <input type="text" id="donorPhone" required pattern="^\d{10}$" placeholder="10 digit number" autocomplete="tel" />
+
+        <button type="submit">Submit Donation</button>
+      </form>
+      <div class="success-box" id="donateSuccess" role="alert" aria-live="polite"></div>
+    </div>
+
+    <div class="form-container" id="requestFormContainer" role="tabpanel" aria-labelledby="requestTab" hidden>
+      <h2>Blood Request Form</h2>
+      <form id="requestForm">
+        <label for="requesterName">Full Name</label>
+        <input type="text" id="requesterName" required autocomplete="name" />
+
+        <label for="requestBloodGroup">Blood Group</label>
+        <select id="requestBloodGroup" required>
+          <option value="">Select</option>
+          <option value="A+">A+</option>
+          <option value="A-">A-</option>
+          <option value="B+">B+</option>
+          <option value="B-">B-</option>
+          <option value="O+">O+</option>
+          <option value="O-">O-</option>
+          <option value="AB+">AB+</option>
+          <option value="AB-">AB-</option>
+        </select>
+
+        <label for="requestCity">City</label>
+        <input type="text" id="requestCity" required autocomplete="address-level2" />
+
+        <label for="requestPhone">Phone Number</label>
+        <input type="text" id="requestPhone" required pattern="^\d{10}$" placeholder="10 digit number" autocomplete="tel" />
+
+        <button type="submit">Submit Request</button>
+      </form>
+      <div class="success-box" id="requestSuccess" role="alert" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <script>
+    const loginContainer = document.getElementById('loginContainer');
+    const dashboard = document.getElementById('dashboard');
+    const loginForm = document.getElementById('loginForm');
+    const errorMsg = document.getElementById('errorMsg');
+
+    loginForm.addEventListener('submit', e => {
+      e.preventDefault();
+      errorMsg.style.display = 'none';
+
+      const username = loginForm.username.value.trim();
+      const password = loginForm.password.value.trim();
+
+      
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      const passwordRegex = /^(?=.*[a-zA-Z]{3,})(?=.*[!@#$%^&*])[A-Z][A-Za-z0-9!@#$%^&*]*$/;
+
+      if (!emailRegex.test(username)) {
+        errorMsg.textContent = 'Please enter a valid email address.';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      if (!passwordRegex.test(password)) {
+        errorMsg.textContent = 'Password must start with a capital letter, contain at least 3 letters, and include one special character.';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      
+      loginContainer.style.display = 'none';
+      dashboard.style.display = 'block';
+      dashboard.focus();
+    });
+
+    
+    const donateTab = document.getElementById('donateTab');
+    const requestTab = document.getElementById('requestTab');
+    const donateFormContainer = document.getElementById('donateFormContainer');
+    const requestFormContainer = document.getElementById('requestFormContainer');
+
+    donateTab.addEventListener('click', () => {
+      donateTab.classList.add('active');
+      donateTab.setAttribute('aria-selected', 'true');
+      donateTab.tabIndex = 0;
+
+      requestTab.classList.remove('active');
+      requestTab.setAttribute('aria-selected', 'false');
+      requestTab.tabIndex = -1;
+
+      donateFormContainer.hidden = false;
+      requestFormContainer.hidden = true;
+    });
+
+    requestTab.addEventListener('click', () => {
+      requestTab.classList.add('active');
+      requestTab.setAttribute('aria-selected', 'true');
+      requestTab.tabIndex = 0;
+
+      donateTab.classList.remove('active');
+      donateTab.setAttribute('aria-selected', 'false');
+      donateTab.tabIndex = -1;
+
+      requestFormContainer.hidden = false;
+      donateFormContainer.hidden = true;
+    });
+
+    const donateForm = document.getElementById('donateForm');
+    const donateSuccess = document.getElementById('donateSuccess');
+    donateForm.addEventListener('submit', e => {
+      e.preventDefault();
+      donateSuccess.style.display = 'none';
+
+      const phone = document.getElementById('donorPhone').value.trim();
+      if (!/^\d{10}$/.test(phone)) {
+        alert('Please enter a valid 10-digit phone number.');
+        return;
+      }
+
+      donateSuccess.textContent = 'Thank you for donating blood! Your information has been recorded.';
+      donateSuccess.style.display = 'block';
+      donateForm.reset();
+    });
+
+    const requestForm = document.getElementById('requestForm');
+    const requestSuccess = document.getElementById('requestSuccess');
+    requestForm.addEventListener('submit', e => {
+      e.preventDefault();
+      requestSuccess.style.display = 'none';
+
+      
+      const phone = document.getElementById('requestPhone').value.trim();
+      if (!/^\d{10}$/.test(phone)) {
+        alert('Please enter a valid 10-digit phone number.');
+        return;
+      }
+
+      requestSuccess.textContent = 'Your blood request has been submitted. We will notify donors in your area.';
+      requestSuccess.style.display = 'block';
+      requestForm.reset();
+    });
+  </script>
+</body>
+</html>
