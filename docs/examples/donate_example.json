@@ -1,0 +1,5 @@
+﻿POST /api/donate
+{
+  \"status\": \"success\",
+  \"donationId\": \"abc123\"
+}
