@@ -8,3 +8,9 @@ Online blood donation & request platform — architecture, setup, usage.
 ## Features
 - Register / Login
 - Donate / Request
+
+## Badges
+![build badge](#)
+
+## Contact
+Email: rmdvasim@gmail.com
