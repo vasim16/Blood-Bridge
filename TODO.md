@@ -1,0 +1,3 @@
+﻿- [ ] Add unit tests
+- [ ] Improve auth
+- [ ] Add email notifications
